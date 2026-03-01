@@ -14,6 +14,7 @@
 }
 
 export interface Round {
+  source?: "synthetic" | "garmin" | "manual";
   id: string;
   date: string;
   course: string;
@@ -226,3 +227,4 @@ export function calcProximityByDistance(rounds: Round[]): Record<number,[number,
   }
   return result;
 }
+

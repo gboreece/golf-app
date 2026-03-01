@@ -1,23 +1,28 @@
 ﻿"use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-const tabs = [
-  { label: "Dashboard", href: "/", icon: "📊" },
-  { label: "Rounds", href: "/rounds", icon: "🏌️" },
-  { label: "Analysis", href: "/analysis", icon: "📈" },
-  { label: "Short Game", href: "/short-game", icon: "⛳" },
-  { label: "Handicap", href: "/handicap", icon: "📉" },
+import { useTheme } from "@/lib/ThemeContext";
+
+const TABS = [
+  { href: "/",           label: "Home",    icon: "◉" },
+  { href: "/rounds",     label: "Rounds",  icon: "📋" },
+  { href: "/analysis",   label: "Stats",   icon: "📈" },
+  { href: "/short-game", label: "Short",   icon: "⛳" },
+  { href: "/handicap",   label: "HCP",     icon: "🏆" },
+  { href: "/garmin",     label: "Garmin",  icon: "⌚" },
 ];
+
 export default function BottomNav() {
   const pathname = usePathname();
+  const { theme: t } = useTheme();
   return (
-    <nav style={{ position:"fixed",bottom:0,left:"50%",transform:"translateX(-50%)",width:"100%",maxWidth:"430px",backgroundColor:"#111",borderTop:"1px solid #222",display:"flex",height:"65px",zIndex:100 }}>
-      {tabs.map((tab) => {
-        const isActive = tab.href === "/" ? pathname === "/" : pathname.startsWith(tab.href);
+    <nav style={{ position:"fixed",bottom:0,left:0,right:0,zIndex:100,backgroundColor:t.bgNav,borderTop:`1px solid ${t.border}`,height:t.navHeight,display:"flex",alignItems:"center",maxWidth:"430px",margin:"0 auto",fontFamily:t.fontFamily }}>
+      {TABS.map(tab => {
+        const active = pathname === tab.href;
         return (
-          <Link key={tab.href} href={tab.href} style={{ flex:1,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",textDecoration:"none",color:isActive?"#22c55e":"#666",fontSize:"10px",gap:"3px" }}>
-            <span style={{ fontSize:"22px" }}>{tab.icon}</span>
-            <span style={{ fontWeight:isActive?"600":"400" }}>{tab.label}</span>
+          <Link key={tab.href} href={tab.href} style={{ flex:1,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",textDecoration:"none",gap:"2px",color:active?t.accent:t.textMuted,paddingBottom:"4px" }}>
+            <span style={{ fontSize:"16px",lineHeight:1 }}>{tab.icon}</span>
+            <span style={{ fontSize:"8px",fontWeight:active?"700":"500",borderBottom:active?`2px solid ${t.accent}`:"2px solid transparent",paddingBottom:"1px" }}>{tab.label}</span>
           </Link>
         );
       })}
